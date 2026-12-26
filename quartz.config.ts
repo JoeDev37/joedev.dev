@@ -10,7 +10,7 @@ const config: QuartzConfig = {
     enablePopovers: false,
     analytics: null,
     locale: "en-US",
-    baseUrl: "joedev.dev",
+    baseUrl: "joedev37.github.io/joedev.dev",
     ignorePatterns: ["private", "templates", ".obsidian"],
     defaultDateType: "created",
 
