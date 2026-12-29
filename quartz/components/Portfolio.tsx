@@ -4,6 +4,9 @@ import { githubActivity } from "../../data/github-activity"
 import Darkmode from "./Darkmode"
 // @ts-ignore
 import socialScript from "./scripts/social.inline"
+// @ts-ignore
+import contributionsScript from "./scripts/contributions.inline"
+import { concatenateResources } from "../util/resources"
 
 const sections = [
   { label: "Projects", slug: "projects", icon: "fa-code" },
@@ -50,7 +53,7 @@ const Profile: QuartzComponent = () => <aside class="profile-card" aria-label="G
   <span class="social-status" data-social-status role="status" aria-live="polite"></span>
 </aside>
 
-const Contributions: QuartzComponent = () => <section class="contributions" aria-labelledby="contributions-title">
+const Contributions: QuartzComponent = () => <section class="contributions" data-contributions aria-labelledby="contributions-title">
   <div class="section-heading">
     <div><div class="eyebrow"><Icon name="fa-brands fa-github" /> GITHUB</div><h2 id="contributions-title">Contributions</h2></div>
     <a class="subtle-link" href="https://github.com/JoeDev37">GitHub profile <Icon name="fa-solid fa-arrow-up-right-from-square" /></a>
@@ -64,7 +67,7 @@ const Contributions: QuartzComponent = () => <section class="contributions" aria
             title={day.date + " · " + day.count + " contributions"} />)}</div>)}
       </div>
     </div>
-    <div class="calendar-caption"><span>Updated {githubActivity.updatedAt.slice(0, 10)}</span>
+    <div class="calendar-caption"><span data-contributions-updated>Updated {githubActivity.updatedAt.slice(0, 10)}</span>
       <span class="legend">Less <i class="level-0"></i><i class="level-1"></i><i class="level-2"></i><i class="level-3"></i><i class="level-4"></i> More</span></div>
   </> : <p><a href="https://github.com/JoeDev37">View contributions on GitHub</a>.</p>}
 </section>
@@ -187,7 +190,7 @@ const GameDetails: QuartzComponent = ({ fileData }) => {
   </div>
 }
 
-Home.afterDOMLoaded = socialScript
+Home.afterDOMLoaded = concatenateResources(socialScript, contributionsScript)
 
 export const ProjectPresentationPage = (() => ProjectPresentation) satisfies QuartzComponentConstructor
 export const NavigationBar = (() => Navigation) satisfies QuartzComponentConstructor

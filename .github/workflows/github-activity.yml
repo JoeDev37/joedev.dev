@@ -1,0 +1,40 @@
+name: Refresh GitHub activity
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch public contribution calendar
+        run: node scripts/update-github.mjs --json "$RUNNER_TEMP/github-activity.json"
+      - name: Publish public snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin github-activity >/dev/null; then
+            git fetch origin refs/heads/github-activity
+            git switch --detach FETCH_HEAD
+          else
+            git switch --orphan github-activity
+          fi
+          cp "$RUNNER_TEMP/github-activity.json" github-activity.json
+          git add github-activity.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh public GitHub activity"
+          git push origin HEAD:refs/heads/github-activity
