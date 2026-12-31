@@ -201,3 +201,83 @@ h1, h2, h3, h4, h5, h6 { border-bottom: none !important; }
 }
 
 .card-actions a.game-source-link { color: var(--accent); }
+
+
+
+
+
+
+/* The vault manuscript. All scroll artwork is original. */
+@font-face {
+  font-family: "Pinyon Script";
+  src: url("./static/vendor/pinyon/PinyonScript-Regular.ttf") format("truetype");
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+@property --vault-unroll {
+  syntax: "<number>"; inherits: true; initial-value: 1;
+}
+.vault-stage {
+  position: relative; isolation: isolate; display: grid; place-items: center;
+  padding: 24px clamp(12px, 4vw, 48px);
+}
+.vault-wander {
+  position: absolute; left: 0; top: 0; z-index: 1; width: 46px; height: 52px;
+  color: #cba6f7; pointer-events: none; will-change: transform, opacity;
+  opacity: .9; transition: opacity .65s ease;
+}
+.vault-specter { width: 100%; height: 100%; }
+.vault-ghost-body { animation: vault-wisp 2.8s ease-in-out infinite; }
+@keyframes vault-wisp {
+  0%, 100% { d: path("M8 33 C8 16 17 5 32 5 C47 5 56 17 56 33 C56 45 54 54 56 63 C50 57 47 58 42 65 C37 58 32 58 27 65 C22 57 17 58 10 64 C9 53 8 43 8 33 Z"); }
+  50% { d: path("M5 33 C6 16 19 5 34 5 C48 5 58 17 59 33 C60 45 51 53 53 62 C47 61 45 56 40 62 C35 67 31 67 26 61 C20 55 15 60 8 66 C12 52 5 43 5 33 Z"); }
+}
+.vault-scroll-art {
+  --vault-unroll: 0; position: relative; z-index: 2; margin: 0; cursor: pointer;
+  width: min(100%, 460px, calc(var(--vault-available-height, max(1px, 100dvh - 360px)) * .78049));
+  overflow: clip;
+  aspect-ratio: 640 / 820; container-type: inline-size;
+  transition: --vault-unroll 1s cubic-bezier(.22,.7,.18,1);
+}
+.vault-scroll-art[data-open="true"] { --vault-unroll: 1; }
+.vault-scroll-art:focus-visible .vault-scroll-top {
+  outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 8px;
+}
+.vault-scroll-scene {
+  position: absolute; inset: 0;
+  transform: translate3d(0, calc((1 - var(--vault-unroll)) * 48cqw), 0);
+}
+.vault-stage:has(.vault-scroll-art[data-open="true"]) .vault-wander { opacity: 0; }
+.vault-stage:has(.vault-scroll-art[data-open="true"]) .vault-ghost-body { animation-play-state: paused; }
+.vault-scroll-sheet {
+  position: absolute; z-index: 1; left: 0; top: 7.804878%; width: 100%;
+  clip-path: inset(0 0 calc((1 - var(--vault-unroll)) * 100%) 0);
+}
+.vault-scroll-sheet-content { position: relative; }
+.vault-scroll-sheet img, .vault-scroll-top, .vault-scroll-bottom { display: block; width: 100%; height: auto; }
+.vault-scroll-top, .vault-scroll-bottom { position: absolute; left: 0; z-index: 3; }
+.vault-scroll-top { top: 0; }
+.vault-scroll-art:not([data-open="true"]) .vault-scroll-bottom { pointer-events: none; }
+.vault-scroll-bottom {
+  top: 89.268293%;
+  transform: translate3d(0, calc((var(--vault-unroll) - 1) * 111.171875cqw), 0);
+  opacity: clamp(0, calc(var(--vault-unroll) * 15), 1);
+}
+.vault-scroll-writing {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  color: #4e2d19; white-space: nowrap;
+  font: 400 clamp(1.8rem, 16cqw, 4.5rem)/1.2 "Pinyon Script", cursive;
+  opacity: clamp(0, calc((var(--vault-unroll) - .62) * 2.7), 1);
+}
+@media (min-width: 701px) {
+  .collection-vault { padding-block: clamp(20px, 3vw, 36px); }
+  .collection-vault h1 { margin-bottom: 16px; }
+}
+@media (max-width: 560px) {
+  .vault-stage { padding: 18px 10px; }
+  .vault-wander { width: 30px; height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vault-scroll-art, .vault-wander { transition: none; }
+  .vault-ghost-body { animation: none; }
+  .vault-wander { will-change: auto; }
+}

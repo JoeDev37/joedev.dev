@@ -2,6 +2,11 @@ import { QuartzComponent, QuartzComponentConstructor } from "./types"
 import { pathToRoot, resolveRelative, FullSlug } from "../util/path"
 import { githubActivity } from "../../data/github-activity"
 import Darkmode from "./Darkmode"
+import { VaultScroll } from "./VaultScroll"
+// @ts-ignore
+import ghostScript from "./scripts/ghost.inline"
+// @ts-ignore
+import scrollScript from "./scripts/scroll.inline"
 // @ts-ignore
 import socialScript from "./scripts/social.inline"
 // @ts-ignore
@@ -167,12 +172,11 @@ const Collection: QuartzComponent = ({ fileData, allFiles }) => {
           </div>}
         </div>
       </article>
-    })}</div> : section.slug === "vault" ? <div class="vault-empty">
-      <div class="vault-ghost" aria-hidden="true"><Icon name="fa-solid fa-ghost" /></div>
-      <strong>404</strong><p>More will be added soon.</p>
-    </div> : <div class="empty-state"><p>No entries listed yet.</p></div>}
+    })}</div> : section.slug === "vault" ? <VaultScroll root={root} /> : <div class="empty-state"><p>No entries listed yet.</p></div>}
   </section>
 }
+
+Collection.afterDOMLoaded = concatenateResources(scrollScript, ghostScript)
 
 const GameDetails: QuartzComponent = ({ fileData }) => {
   if (!fileData.slug?.startsWith("phaser/") || fileData.slug.endsWith("/index")) return null
