@@ -172,7 +172,7 @@ const Collection: QuartzComponent = ({ fileData, allFiles }) => {
           </div>}
         </div>
       </article>
-    })}</div> : section.slug === "vault" ? <VaultScroll root={root} /> : <div class="empty-state"><p>No entries listed yet.</p></div>}
+    })}</div> : section.slug === "vault" ? <VaultScroll /> : <div class="empty-state"><p>No entries listed yet.</p></div>}
   </section>
 }
 

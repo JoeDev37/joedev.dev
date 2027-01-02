@@ -207,7 +207,7 @@ h1, h2, h3, h4, h5, h6 { border-bottom: none !important; }
 
 
 
-/* The vault manuscript. All scroll artwork is original. */
+/* The vault manuscript is built from CSS shapes. */
 @font-face {
   font-family: "Pinyon Script";
   src: url("./static/vendor/pinyon/PinyonScript-Regular.ttf") format("truetype");
@@ -233,40 +233,169 @@ h1, h2, h3, h4, h5, h6 { border-bottom: none !important; }
 }
 .vault-scroll-art {
   --vault-unroll: 0; position: relative; z-index: 2; margin: 0; cursor: pointer;
-  width: min(100%, 460px, calc(var(--vault-available-height, max(1px, 100dvh - 360px)) * .78049));
-  overflow: clip;
-  aspect-ratio: 640 / 820; container-type: inline-size;
+  width: min(100%, 650px, calc(var(--vault-available-height, max(1px, 100dvh - 360px)) * 1.09756));
+  overflow: clip; aspect-ratio: 900 / 820; container-type: inline-size;
   transition: --vault-unroll 1s cubic-bezier(.22,.7,.18,1);
 }
 .vault-scroll-art[data-open="true"] { --vault-unroll: 1; }
 .vault-scroll-art:focus-visible .vault-scroll-top {
-  outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 8px;
+  outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 12px;
 }
 .vault-scroll-scene {
   position: absolute; inset: 0;
-  transform: translate3d(0, calc((1 - var(--vault-unroll)) * 48cqw), 0);
+  transform: translate3d(0, calc((1 - var(--vault-unroll)) * 37.46%), 0);
 }
 .vault-stage:has(.vault-scroll-art[data-open="true"]) .vault-wander { opacity: 0; }
 .vault-stage:has(.vault-scroll-art[data-open="true"]) .vault-ghost-body { animation-play-state: paused; }
+
+/* Paper grows from the upper roll as the lower roll moves with its edge. */
 .vault-scroll-sheet {
-  position: absolute; z-index: 1; left: 0; top: 7.804878%; width: 100%;
-  clip-path: inset(0 0 calc((1 - var(--vault-unroll)) * 100%) 0);
+  position: absolute; z-index: 1; left: 19%; top: 3.9%; width: 62%;
+  height: calc(92.2% * var(--vault-unroll)); overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 99.8% 12%, 100% 25%, 99.65% 39%,
+    100% 53%, 99.75% 67%, 100% 83%, 99.8% 100%, 0 100%,
+    .25% 87%, 0 72%, .3% 56%, 0 42%, .2% 28%, 0 14%);
+  background:
+    radial-gradient(ellipse at 6% 18%, #95521f36, transparent 25%),
+    radial-gradient(ellipse at 96% 76%, #94502032, transparent 27%),
+    radial-gradient(ellipse at 32% 63%, #b9793520, transparent 30%),
+    radial-gradient(ellipse at 60% 30%, #fff0c459, transparent 45%),
+    radial-gradient(ellipse at 20% 40%, #ffe5ad4d, transparent 30%),
+    repeating-linear-gradient(7deg, #80501e08 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(97deg, #fff0ca12 0 1px, transparent 1px 7px),
+    linear-gradient(90deg, #b17a41, #d6a66b 3%, #edca91 18%, #f1d39d 48%, #e8bd80 84%, #cb985a 98%, #a76d37);
+  box-shadow: inset 0 12px 20px #713a1b77, inset 0 -12px 20px #713a1b66;
 }
-.vault-scroll-sheet-content { position: relative; }
-.vault-scroll-sheet img, .vault-scroll-top, .vault-scroll-bottom { display: block; width: 100%; height: auto; }
-.vault-scroll-top, .vault-scroll-bottom { position: absolute; left: 0; z-index: 3; }
-.vault-scroll-top { top: 0; }
-.vault-scroll-art:not([data-open="true"]) .vault-scroll-bottom { pointer-events: none; }
+.vault-paper-frame {
+  position: absolute; inset: 7% 6%; border: 1px solid #84502170;
+  box-shadow: 0 0 0 3px #f8d69b66, 0 0 0 4px #84502145;
+  opacity: clamp(0, calc((var(--vault-unroll) - .78) * 4.55), 1);
+}
+.vault-paper-corner {
+  position: absolute; width: 8%; aspect-ratio: 1; border: 1px solid #885326a0;
+  border-radius: 0 85% 0 85%;
+}
+.vault-paper-corner::after {
+  content: ""; position: absolute; width: 22%; aspect-ratio: 1;
+  top: 30%; left: 30%; background: #996033; transform: rotate(45deg);
+}
+.vault-corner-tl { top: 1%; left: 1%; }
+.vault-corner-tr { top: 1%; right: 1%; transform: rotate(90deg); }
+.vault-corner-br { bottom: 1%; right: 1%; transform: rotate(180deg); }
+.vault-corner-bl { bottom: 1%; left: 1%; transform: rotate(270deg); }
+
+.vault-scroll-rod {
+  position: absolute; left: 0; width: 100%; height: 7.8%; pointer-events: none;
+}
+.vault-scroll-top { top: 0; z-index: 3; pointer-events: auto; }
 .vault-scroll-bottom {
-  top: 89.268293%;
-  transform: translate3d(0, calc((var(--vault-unroll) - 1) * 111.171875cqw), 0);
-  opacity: clamp(0, calc(var(--vault-unroll) * 15), 1);
+  top: calc(3.9% + 92.2% * var(--vault-unroll)); z-index: 2;
+  transform: translateY(-50%);
+}
+.vault-rod-shaft, .vault-rod-neck, .vault-rod-finial,
+.vault-rod-tip, .vault-rod-collar, .vault-rod-paper {
+  position: absolute; display: block;
+}
+.vault-rod-shaft, .vault-rod-neck, .vault-rod-tip {
+  background:
+    repeating-linear-gradient(174deg, transparent 0 3px, #32190d22 3px 4px, transparent 4px 7px),
+    linear-gradient(180deg, #321a10, #704126 16%, #ad8055 32%, #865334 48%, #5b331e 73%, #30190f);
+}
+.vault-rod-shaft { left: 5%; right: 5%; top: 39%; height: 22%; border-radius: 20%; }
+.vault-rod-neck {
+  top: 27%; width: 6%; height: 46%; border-radius: 25%;
+  box-shadow: inset 0 2px 3px #e1ad6b44, inset 0 -3px 3px #29150e88;
+}
+.vault-rod-neck.vault-rod-left { left: 13%; }
+.vault-rod-neck.vault-rod-right { right: 13%; }
+.vault-rod-finial {
+  top: 7%; height: 86%; width: 14%;
+  clip-path: polygon(0 43%, 5% 34%, 12% 24%, 22% 15%, 34% 7%, 48% 2%,
+    61% 0, 73% 3%, 83% 10%, 89% 19%, 93% 30%, 100% 32%, 100% 68%,
+    93% 70%, 89% 81%, 83% 90%, 73% 97%, 61% 100%, 48% 98%, 34% 93%,
+    22% 85%, 12% 76%, 5% 66%, 0 57%);
+  background:
+    repeating-linear-gradient(72deg, transparent 0 5px, #3c1d1070 6px 7px,
+      #e5b47565 8px 9px, transparent 10px 14px),
+    radial-gradient(ellipse at 48% 30%, #ddb07666, transparent 55%),
+    linear-gradient(180deg, #432317, #865335 17%, #bd8b59 32%, #885336 51%, #633820 75%, #321b11);
+}
+.vault-rod-finial::after {
+  content: ""; position: absolute; inset: 17% 14% 20% 12%;
+  border-top: 1px solid #f1c38a77; border-bottom: 1px solid #44231488;
+  border-radius: 80% 28% 30% 80% / 65% 42% 42% 65%;
+}
+.vault-rod-finial.vault-rod-left { left: 2.5%; }
+.vault-rod-finial.vault-rod-right { right: 2.5%; transform: scaleX(-1); }
+.vault-rod-tip {
+  top: 38%; width: 2.5%; height: 24%; border-radius: 50%;
+  box-shadow: inset 1px 1px 2px #e8b67877;
+}
+.vault-rod-tip.vault-rod-left { left: .4%; }
+.vault-rod-tip.vault-rod-right { right: .4%; }
+.vault-rod-collar {
+  top: 8%; width: 3.2%; height: 90%; border-radius: 18% / 22%;
+  background:
+    linear-gradient(180deg, #2d190f88, #ffe0a544 30%, transparent 48%, #28170e99),
+    linear-gradient(90deg, #3b2416, #9e6e38 12%, #e0b36c 23%, #79502d 34%,
+      #704225 62%, #dfae64 75%, #986335 86%, #3b2416);
+  box-shadow: inset 0 1px 1px #f0c98b88, inset 0 -2px 2px #2e190e88;
+}
+.vault-rod-collar.vault-rod-left { left: 15.8%; }
+.vault-rod-collar.vault-rod-right { right: 15.8%; }
+.vault-rod-paper {
+  position: absolute; display: block;
+}
+.vault-rod-shaft, .vault-rod-finial {
+  background:
+    repeating-linear-gradient(174deg, transparent 0 3px, #34180d25 3px 4px, transparent 4px 7px),
+    linear-gradient(180deg, #392015, #75442b 15%, #a27149 31%, #815031 48%, #63391f 69%, #402416 91%, #2c190f);
+}
+.vault-rod-shaft { left: 5%; right: 5%; top: 39%; height: 22%; border-radius: 20%; }
+.vault-rod-finial {
+  top: 12%; height: 76%; width: 10.5%;
+  clip-path: polygon(0 48%, 5% 37%, 15% 25%, 29% 13%, 44% 5%, 59% 0,
+    75% 2%, 89% 10%, 100% 20%, 100% 80%, 89% 90%, 75% 98%, 59% 100%,
+    44% 95%, 29% 87%, 15% 75%, 5% 63%, 0 52%);
+  background:
+    radial-gradient(ellipse at 52% 32%, #d5a06c55, transparent 40%),
+    repeating-linear-gradient(174deg, transparent 0 3px, #34180d25 3px 4px, transparent 4px 7px),
+    linear-gradient(180deg, #432416, #875236 18%, #b17b50 33%, #805034 52%, #56311e 80%, #321b11);
+}
+.vault-rod-finial.vault-rod-left { left: 1.2%; }
+.vault-rod-finial.vault-rod-right { right: 1.2%; transform: scaleX(-1); }
+.vault-rod-collar {
+  top: 8%; width: 3.8%; height: 84%; border-radius: 18% / 22%;
+  background:
+    linear-gradient(180deg, #2d190f80, #ffe0a533 30%, transparent 48%, #28170e88),
+    linear-gradient(90deg, #382116, #8a5834 13%, #c49759 23%, #714426 34%, #815334 63%, #c49759 76%, #53311d 90%, #362015);
+}
+.vault-rod-collar.vault-rod-left { left: 11.1%; }
+.vault-rod-collar.vault-rod-right { right: 11.1%; }
+.vault-rod-paper {
+  left: 18.8%; width: 62.4%; top: 0; height: 100%; border-radius: 3% / 38%;
+  background:
+    radial-gradient(ellipse at 34% 24%, #ffe1a74d, transparent 43%),
+    repeating-linear-gradient(2deg, #6e3a170b 0 1px, transparent 1px 5px),
+    linear-gradient(180deg, #986034, #c78d52 13%, #e7b77b 31%, #dca66b 51%, #bd8248 76%, #8e562b 94%, #69391d);
+  box-shadow: inset 3px 0 4px #70401e88, inset -3px 0 4px #70401e88;
+}
+.vault-scroll-inscription {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: grid; justify-items: center; gap: 10px; color: #573018;
+  opacity: clamp(0, calc((var(--vault-unroll) - .68) * 3.125), 1);
 }
 .vault-scroll-writing {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  color: #4e2d19; white-space: nowrap;
-  font: 400 clamp(1.8rem, 16cqw, 4.5rem)/1.2 "Pinyon Script", cursive;
-  opacity: clamp(0, calc((var(--vault-unroll) - .62) * 2.7), 1);
+  white-space: nowrap; font: 400 clamp(1.8rem, 13cqw, 4.5rem)/1.2 "Pinyon Script", cursive;
+  text-shadow: 0 1px #ffe0a655;
+}
+.vault-inscription-ornament {
+  position: relative; width: 66%; height: 1px;
+  background: linear-gradient(90deg, transparent, #88532d 25%, #88532d 75%, transparent);
+}
+.vault-inscription-ornament::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px;
+  background: #88532d; transform: translate(-50%, -50%) rotate(45deg);
 }
 @media (min-width: 701px) {
   .collection-vault { padding-block: clamp(20px, 3vw, 36px); }
